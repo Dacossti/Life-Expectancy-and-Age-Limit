@@ -1,167 +1,90 @@
-# Life Expectancy and Age Limit
+<h1 align="center">Life Expectancy and the Limit of Human Lifespan</h1>
 
-![R](https://img.shields.io/badge/R-%3E%3D%204.1-blue)
-![Shiny](https://img.shields.io/badge/Shiny-Interactive-orange)
-![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Graphics-3F4F75)
-[![HLD](https://img.shields.io/badge/Data-HLD-blueviolet)](https://www.lifetable.de)
-[![HMD](https://img.shields.io/badge/Data-HMD-5A9BD5)](https://www.mortality.org)
-[![IDL](https://img.shields.io/badge/Data-IDL-8A2BE2)](https://www.supercentenarians.org)
-![Life Expectancy](https://img.shields.io/badge/Topic-Life%20Expectancy-lightgreen)
-![Reproducible](https://img.shields.io/badge/Reproducible-Yes-success)
+<p align="center"><b>Trends in life expectancy, and an extreme value analysis of supercentenarian deaths</b></p>
 
-## 🧭 Project Overview
+<p align="center">
+  <img src="https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white" alt="R">
+  <img src="https://img.shields.io/badge/Shiny-1A6DB3?style=for-the-badge&logo=rstudioide&logoColor=white" alt="Shiny">
+  <img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white" alt="Plotly">
+</p>
 
-This project investigates two complementary questions:
+<p align="center">
+  <a href="https://www.lifetable.de"><img src="https://img.shields.io/badge/Data-HLD-blueviolet?style=flat-square" alt="HLD"></a>
+  <a href="https://www.mortality.org"><img src="https://img.shields.io/badge/Data-HMD-5A9BD5?style=flat-square" alt="HMD"></a>
+  <a href="https://www.supercentenarians.org"><img src="https://img.shields.io/badge/Data-IDL-8A2BE2?style=flat-square" alt="IDL"></a>
+</p>
 
-1. **Life Expectancy** — trends across genders, countries and years.
-2. **Human Lifespan Limit** — estimation of a theoretical upper bound using Extreme Value Theory (EVT).
+Master's project in Statistics and Data Science, Université Grenoble Alpes, 2025–2026, supervised by [Jonathan El Methni](https://sites.google.com/view/jonathanelmethni/accueil).
 
-The workflow combines data processing, statistical modelling, geospatial visualisation, and advanced mathematical modelling, and is fully reproducible in R.
+**Stave Icnel Dany Osias · Keevson Judlin Val · Jana Al Jamal · Khadim Fall**
 
----
+<p align="center">
+  <img src="demo.gif" width="650">
+</p>
 
-## 🥇 PART I — Life Expectancy Analysis
+## What we did
 
-### 🎯 Objectives
+We looked at two questions:
 
-- Compute and analyze **life expectancy at age x** for all available countries.
-- Study **temporal trends** from the earliest to the latest year of data.
-- Compare **male vs female** life expectancy gaps.
-- Build **global and country-specific visualisations**, including time series, boxplots, choropleth world maps, and population pyramids.
+1. **How has life expectancy evolved** across countries, sexes and years?
+2. **Is there an upper limit to human lifespan?** We estimated it with extreme value theory (EVT), the branch of statistics that models the largest values of a sample.
 
----
+The first part is mostly data work and visualisation, gathered in an interactive Shiny app. The second part is the statistical core of the project.
 
-### 📂 Data Used
+## Part I: life expectancy
 
-- **Human Life-Table Database (HLD)** — primary source of life expectancy at birth data.
-- **Human Mortality Database (HMD)** — complementary country-level mortality and demographic indicators.
+**Data.** Life expectancy at birth from the Human Life-Table Database (HLD), completed with country-level indicators from the Human Mortality Database (HMD).
 
-All datasets were cleaned, harmonised, and matched using standardised country names and ISO3 codes. No raw data is redistributed in this repository.
+**Processing.** We removed duplicates and inconsistent entries, kept country, year, age, sex and life expectancy $e_x$, and matched countries through ISO3 codes, with manual fixes for a few territories (Kosovo, Indian Ocean Territories, Siachen Glacier).
 
----
+**Analyses.** Distributions by age and sex, the female–male gap over time, cross-country comparisons, choropleth world maps and population pyramids.
 
-### 🧹 Data Processing
+## Part II: is there a maximum human lifespan?
 
-- Removal of duplicates, missing values, and inconsistent entries.
-- Selection of relevant variables: **Country**, **Year**, **Age**, **Sex**, **eₓ**.
-- Standardisation of country names using **ISO3 codes**, with manual corrections for problematic territories (Kosovo, Indian Ocean Territories, Siachen Glacier, etc.).
-- Merging all cleaned datasets into a unified analytical dataset.
+**Data.** Validated ages at death of people aged 105 and over in France, from the International Database on Longevity (IDL), years 1906 to 2024. We kept a single country so that the deaths can reasonably be treated as independent and identically distributed, as EVT requires, while keeping a large sample.
 
----
+Jeanne Calment, who died at 122.45, is far above everyone else, so we ran every analysis with and without her:
 
-### 📊 Analyses Performed
-
-- Distribution of life expectancy by **age** and **sex** (boxplot, histogram).
-- Time series analysis: sex gap (Female − Male), cross-country comparisons.
-- Regional comparisons via choropleth maps.
-
----
-
-## 🥈 PART II — Human Maximum Lifespan Estimation
-
-### 🎯 Objectives
-
-- Estimate the **theoretical maximum age** a human can reach.
-- Apply **Extreme Value Theory (EVT)** to model exceptional lifespans.
-- Assess the **impact of outliers** (e.g. Jeanne Calment) on the estimates.
-- Compare results across **two independent EVT approaches**.
-
----
-
-### 📂 Data Used
-
-- **International Database on Longevity (IDL)** — validated ages at death for individuals aged 105 and over, covering years **1906 to 2024**. The study is restricted to **French supercentenarians** to satisfy the i.i.d. assumption required by EVT and to ensure sufficient sample size.
-
-Two datasets are considered to isolate the effect of Jeanne Calment (122.45 years):
-
-| Dataset | N | Age max (years) |
+| Dataset | Number of deaths | Maximum age |
 |---|---|---|
-| France (105+) | 15 054 | 122.45 |
-| France without Jeanne Calment | 15 053 | 118.93 |
+| France, 105+ | 15 054 | 122.45 |
+| France, without Jeanne Calment | 15 053 | 118.93 |
 
----
+**Two methods.**
 
-### ⚙️ EVT Methodology
+1. **Peaks over threshold.** We keep the ages above a threshold $u$, chosen with mean residual life and parameter stability plots, and fit a Generalized Pareto distribution by L-moments, which is more robust than maximum likelihood when the shape parameter $\xi$ is close to 0. If $\xi < 0$, the distribution has a finite upper end, estimated by $\hat x^* = u - \hat\sigma/\hat\xi$.
+2. **Einmahl & Smeets (2009)**, first used for the ultimate 100 m world record. A moment estimator of the extreme value index $\gamma$ (Dekkers et al., 1989), a number of top observations $k$ chosen to minimise the asymptotic mean squared error, the endpoint $\hat x^* = \hat b_{n/k} - \hat a_{n/k}/\hat\gamma$, and a 95% upper confidence bound.
 
-#### Approach 1 — Peaks Over Threshold (POT) + GPD
+## Results
 
-1. **Threshold selection** via Mean Residual Life plot and stability plots of ξ and σ*.
-2. **GPD fitting** using L-moments estimation (more robust than MLE when ξ ≈ 0).
-3. **Age bound estimation**: $\hat{x}^* = u - \hat{\sigma}/\hat{\xi}$ (valid when ξ < 0).
-
-**Interpretation of ξ**: ξ < 0 → finite upper bound; ξ ≥ 0 → no detectable limit.
-
-#### Approach 2 — Einmahl & Smeets (2009)
-
-Based on the methodology of [Einmahl & Smeets (2009)](https://doi.org/10.1111/j.1467-9574.2008.00410.x), originally applied to 100m world records:
-
-1. **Moment estimator** of the extreme-value index γ (Dekkers et al., 1989).
-2. **Optimal k-region selection** via minimisation of the asymptotic mean squared error (AMSE).
-3. **Endpoint estimation**: $\hat{x}^* = \hat{b}_{n/k} - \hat{a}_{n/k}/\hat{\gamma}$.
-4. **95% upper confidence bound** via the asymptotic normality result of Dekkers et al. (1989).
-
----
-
-### 📊 Main Results
-
-Both approaches yield consistent estimates, confirming the existence of a plausible upper bound to human lifespan:
-
-| Method | Dataset | $\hat{x}^*$ (years) | Upper 95% bound |
+| Method | Dataset | Estimated limit (years) | 95% upper bound |
 |---|---|---|---|
-| GPD + L-moments | France | 129.37 | — |
-| GPD + L-moments | France w/o J.C. | 125.19 | — |
+| GPD + L-moments | France | 129.37 | |
+| GPD + L-moments | France without J. Calment | 125.19 | |
 | Einmahl & Smeets | France | 127.86 | 132.87 |
-| Einmahl & Smeets | France w/o J.C. | 125.87 | 129.86 |
+| Einmahl & Smeets | France without J. Calment | 125.87 | 129.86 |
 
-These results are consistent with the international literature, which places the human lifespan limit between **125 and 132 years** (Weon & Je, 2009; de Beer et al., 2017; Pearce & Raftery, 2021).
+Both methods point to a finite limit: about **125–126 years without Jeanne Calment** and **128–129 years with her**. These values fall in the 125–132 range reported in the literature (Weon & Je, 2009; de Beer et al., 2017; Pearce & Raftery, 2021). They depend on the threshold, on the choice of country and on a single exceptional observation, so we read them as estimates, not as a proof of a fixed biological limit.
 
----
+## Repository
 
-## 🧱 Project Structure
-
-```bash
-📁 data/
-    HLD_database.csv          # Download from https://www.lifetable.de
-    supercentenaires.xlsx     # Download from https://www.supercentenarians.org
-
-📁 scripts/
-    plot_functions.R          # Helper functions: boxplot, histogram, choropleth, timeseries
-    map_utils.R               # Country name → ISO3 mapping
-    GPD_Supercentenarians.Rmd # POT + GPD analysis (Quarto/RMarkdown)
-    EVT_100M.Rmd              # Einmahl & Smeets analysis (Quarto/RMarkdown)
-
-📄 README.md
+```
+data/                          # not included: download from the sources below
+  HLD_database.csv
+  supercentenaires.xlsx
+scripts/
+  plot_functions.R             # boxplots, histograms, choropleth maps, time series
+  map_utils.R                  # country name → ISO3 mapping
+  GPD_Supercentenarians.Rmd    # peaks over threshold + GPD
+  EVT_100M.Rmd                 # Einmahl & Smeets method
 ```
 
----
+The raw data cannot be redistributed. Download it from [HLD](https://www.lifetable.de), [HMD](https://www.mortality.org) and [IDL](https://www.supercentenarians.org), and place it in `data/`.
 
-## 📚 Key References
+## References
 
-- Einmahl, J.H.J. & Smeets, S.G.W.R. (2009). Ultimate 100m World Records through Extreme-Value Theory. *Statistica Neerlandica*, 63(2), 154–186.
-- Dekkers, A.L.M., Einmahl, J.H.J. & de Haan, L. (1989). A moment estimator for the index of an extreme-value distribution. *Annals of Statistics*, 17(4), 1833–1855.
-- Weon, B.M. & Je, J.H. (2009). Theoretical estimation of maximum human lifespan. *Biogerontology*, 10, 65–71.
-- de Beer, J., Bardoutsos, A. & Janssen, F. (2017). Maximum human lifespan may increase to 125 years. *Nature*, 546, E16–E17.
-- Pearce, M. & Raftery, A.E. (2021). Probabilistic forecasting of maximum human lifespan by 2100. *Demographic Research*, 44(52), 1271–1294.
-
----
-
-## 📊 Data Sources and Acknowledgements
-
-| Source | URL |
-|---|---|
-| Human Life-Table Database (HLD) | https://www.lifetable.de |
-| Human Mortality Database (HMD) | https://www.mortality.org |
-| International Database on Longevity (IDL) | https://www.supercentenarians.org |
-
-⚠️ Raw data are **not included** in this repository due to redistribution restrictions. Please download the data directly from the official sources and place them in the `data/` folder.
-
----
-
-## 👥 Authors
-
-- Stave Icnel Dany OSIAS
-- Keevson Judlin VAL
-- Jana AL JAMAL
-- Khadim FALL
-
-*Supervised by [Jonathan El Methni](https://sites.google.com/view/jonathanelmethni/accueil) — Université Grenoble Alpes, 2025–2026.*
+- J. H. J. Einmahl, S. G. W. R. Smeets. Ultimate 100m world records through extreme-value theory. *Statistica Neerlandica*, 63(2), 2009. [doi](https://doi.org/10.1111/j.1467-9574.2008.00410.x)
+- A. L. M. Dekkers, J. H. J. Einmahl, L. de Haan. A moment estimator for the index of an extreme-value distribution. *Annals of Statistics*, 17(4), 1989.
+- B. M. Weon, J. H. Je. Theoretical estimation of maximum human lifespan. *Biogerontology*, 10, 2009.
+- J. de Beer, A. Bardoutsos, F. Janssen. Maximum human lifespan may increase to 125 years. *Nature*, 546, 2017.
+- M. Pearce, A. E. Raftery. Probabilistic forecasting of maximum human lifespan by 2100. *Demographic Research*, 44(52), 2021.
